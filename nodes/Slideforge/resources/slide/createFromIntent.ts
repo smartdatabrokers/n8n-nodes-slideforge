@@ -1,4 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { placeRows, rowsProperty } from './rows';
 
 const showOnlyForSlideCreateFromIntent = {
 	operation: ['createFromIntent'],
@@ -24,6 +25,9 @@ export const slideCreateFromIntentDescription: INodeProperties[] = [
 			send: {
 				type: 'body',
 				property: 'form',
+				// runs after every field has been merged into the body: Rows fill blocks/data only
+				// where the JSON fields left them empty
+				preSend: [placeRows],
 			},
 		},
 	},
@@ -45,6 +49,12 @@ export const slideCreateFromIntentDescription: INodeProperties[] = [
 		},
 	},
 	{
+		...rowsProperty,
+		displayOptions: {
+			show: showOnlyForSlideCreateFromIntent,
+		},
+	},
+	{
 		displayName: 'Blocks',
 		name: 'blocks',
 		type: 'json',
@@ -58,7 +68,7 @@ export const slideCreateFromIntentDescription: INodeProperties[] = [
 			send: {
 				type: 'body',
 				property: 'blocks',
-				value: '={{ typeof $value === "string" ? JSON.parse($value) : $value }}',
+				value: '={{ $value ? (typeof $value === "string" ? JSON.parse($value) : $value) : undefined }}',
 			},
 		},
 	},
@@ -75,7 +85,7 @@ export const slideCreateFromIntentDescription: INodeProperties[] = [
 			send: {
 				type: 'body',
 				property: 'data',
-				value: '={{ typeof $value === "string" ? JSON.parse($value) : $value }}',
+				value: '={{ $value ? (typeof $value === "string" ? JSON.parse($value) : $value) : undefined }}',
 			},
 		},
 	},

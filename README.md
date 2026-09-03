@@ -25,7 +25,7 @@ worked sheet-to-deck workflow with screenshots.
 ### Slide
 
 - **Create From Brief** — describe the slide in plain text; SlideForge picks the layout and binds your words.
-- **Create From Layout** — bind your own content to a named layout for a deterministic, repeatable render.
+- **Create From Layout** — bind your own content to a named layout for a deterministic, repeatable render. **Rows** takes a plain array of `{label, value, delta, sub, detail}` — an expression such as `{{ $json.metrics }}` straight from a sheet, a webhook or an Aggregate node — and SlideForge places it where the layout keeps its repeating content (blocks, or the layout's metrics / stages / cards / … slot). Blocks and Data remain for the full schema.
 
 ### Deck
 
@@ -78,6 +78,11 @@ A common shape is three nodes: build the content, render it, then send the file.
 
 2. **SlideForge → Job → Download PowerPoint** with the `job_id` from step 1.
 3. **Gmail / Slack / Google Drive** with the binary property `data`.
+
+For one slide from tabular data, skip the JSON: **Google Sheets → Aggregate** (all item data into a
+single list) **→ SlideForge → Slide → Create From Layout** with *Layout* `kpi_metrics`, *Headline*
+your title and *Rows* `{{ $json.data }}`, where each row is `{label, value, delta}`. The same rows
+on `agenda_list` become its blocks; a table layout (`data_table`) asks for *Data* instead.
 
 Check `status` and `fidelity` on the render response before sending the deck onward: a render that is not `complete` is never billed, and its warnings say exactly which field did not fit.
 
