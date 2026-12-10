@@ -16,7 +16,8 @@ export class Slideforge implements INodeType {
 		name: 'slideforge',
 		icon: { light: 'file:slideforge.svg', dark: 'file:slideforge.dark.svg' },
 		group: ['transform'],
-		version: 1,
+		// 1.1: Context and Takeaway on Create From Layout moved out of Options, beside Headline.
+		version: [1, 1.1],
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Render editable PowerPoint slides and decks with SlideForge',
 		defaults: {

@@ -11,7 +11,7 @@ import { NodeOperationError } from 'n8n-workflow';
 // Rows go where the chosen layout keeps its repeating content: `blocks` for list/card/flow/agenda
 // layouts, else the first REQUIRED object-array slot of the layout's data schema (metrics, stages,
 // categories, cards, levels, steps, …). Explicit Blocks / Data always win.
-const ROW_KEYS = ['label', 'value', 'delta', 'sub', 'detail'] as const;
+const ROW_KEYS = ['label', 'value', 'delta', 'delta_tone', 'sub', 'detail'] as const;
 
 const isEmpty = (v: unknown) => v === undefined || v === null || v === '';
 
@@ -110,5 +110,5 @@ export const rowsProperty: INodeProperties = {
 	default: '',
 	placeholder: '={{ $json.metrics }}',
 	description:
-		'One row per block, metric, stage, card or step, as an array of {"label", "value", "delta", "sub", "detail"} — an expression on upstream data (Aggregate the items first when each row is its own item) or typed here. Label is required; Value and Delta feed chart and metric layouts, Sub and Detail feed list and card layouts. SlideForge places the rows where the chosen layout keeps them. Blocks / Data below take precedence when set.',
+		'One row per block, metric, stage, card or step, as an array of {"label", "value", "delta", "delta_tone", "sub", "detail"} — an expression on upstream data (Aggregate the items first when each row is its own item) or typed here. Label is required; Value and Delta feed chart and metric layouts, Delta Tone ("good", "warn", "bad" or "neutral") colours the delta chip, Sub and Detail feed list and card layouts. SlideForge places the rows where the chosen layout keeps them. Blocks / Data below take precedence when set.',
 };

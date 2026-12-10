@@ -6,6 +6,47 @@ const showOnlyForSlideCreateFromIntent = {
 	resource: ['slide'],
 };
 
+// Context and Takeaway are slide content, so from version 1.1 they sit beside Headline: a
+// workflow written as JSON puts them there, and under Options n8n dropped them without a word.
+// Version 1 nodes (every workflow saved before 1.1) keep them under Options, unchanged.
+const contentField = (displayName: string, name: string, description: string): INodeProperties => ({
+	displayName,
+	name,
+	type: 'string',
+	default: '',
+	displayOptions: {
+		show: { ...showOnlyForSlideCreateFromIntent, '@version': [{ _cnd: { gte: 1.1 } }] },
+	},
+	description,
+	routing: {
+		send: {
+			type: 'body',
+			property: name,
+			value: '={{ $value || undefined }}',
+		},
+	},
+});
+
+const optionsField = (displayName: string, name: string, description: string): INodeProperties => ({
+	displayName,
+	name,
+	type: 'string',
+	default: '',
+	displayOptions: {
+		show: { '@version': [1] },
+	},
+	description,
+	routing: {
+		send: {
+			type: 'body',
+			property: name,
+		},
+	},
+});
+
+const CONTEXT = 'Sub-headline or framing line under the title';
+const TAKEAWAY = 'The conclusion the audience should leave with';
+
 export const slideCreateFromIntentDescription: INodeProperties[] = [
 	{
 		displayName: 'Layout Name or ID',
@@ -48,6 +89,8 @@ export const slideCreateFromIntentDescription: INodeProperties[] = [
 			},
 		},
 	},
+	contentField('Context', 'context', CONTEXT),
+	contentField('Takeaway', 'takeaway', TAKEAWAY),
 	{
 		...rowsProperty,
 		displayOptions: {
@@ -99,19 +142,7 @@ export const slideCreateFromIntentDescription: INodeProperties[] = [
 			show: showOnlyForSlideCreateFromIntent,
 		},
 		options: [
-			{
-				displayName: 'Context',
-				name: 'context',
-				type: 'string',
-				default: '',
-				description: 'Sub-headline or framing line under the title',
-				routing: {
-					send: {
-						type: 'body',
-						property: 'context',
-					},
-				},
-			},
+			optionsField('Context', 'context', CONTEXT),
 			{
 				displayName: 'Dry Run',
 				name: 'dryRun',
@@ -215,19 +246,7 @@ export const slideCreateFromIntentDescription: INodeProperties[] = [
 					},
 				},
 			},
-			{
-				displayName: 'Takeaway',
-				name: 'takeaway',
-				type: 'string',
-				default: '',
-				description: 'The conclusion the audience should leave with',
-				routing: {
-					send: {
-						type: 'body',
-						property: 'takeaway',
-					},
-				},
-			},
+			optionsField('Takeaway', 'takeaway', TAKEAWAY),
 			{
 				displayName: 'Theme ID',
 				name: 'themeId',
