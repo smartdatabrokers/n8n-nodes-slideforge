@@ -78,7 +78,10 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 'lts/*'
+          # Pinned: on Node 26 (lts/* since late 2026) isolated-vm, pulled in by n8n-workflow,
+          # has no prebuilt binary and fails to compile, so `npm ci` fails. Node 24 ships the
+          # npm that trusted publishing (OIDC) needs.
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
