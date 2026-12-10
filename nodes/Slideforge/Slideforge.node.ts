@@ -28,6 +28,8 @@ export class Slideforge implements INodeType {
 		credentials: [{ name: 'slideforgeApi', required: true }],
 		requestDefaults: {
 			baseURL: 'https://api.slideforge.dev',
+			// Every operation's postReceive starts with surfaceApiError, which raises our own reason.
+			ignoreHttpStatusErrors: true,
 			headers: {
 				Accept: 'application/json',
 				'Content-Type': 'application/json',

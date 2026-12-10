@@ -3,6 +3,7 @@ import { slideCreateDescription } from './create';
 import { slideCreateFromIntentDescription } from './createFromIntent';
 import { slideCreateFromImageDescription } from './createFromImage';
 import { sendImageAsBase64 } from '../../files';
+import { surfaceApiError } from '../../errors';
 
 const showOnlyForSlides = {
 	resource: ['slide'],
@@ -28,6 +29,9 @@ export const slideDescription: INodeProperties[] = [
 						method: 'POST',
 						url: '/v1/render/auto',
 					},
+					output: {
+						postReceive: [surfaceApiError],
+					},
 				},
 			},
 			{
@@ -44,6 +48,9 @@ export const slideDescription: INodeProperties[] = [
 					send: {
 						preSend: [sendImageAsBase64],
 					},
+					output: {
+						postReceive: [surfaceApiError],
+					},
 				},
 			},
 			{
@@ -55,6 +62,9 @@ export const slideDescription: INodeProperties[] = [
 					request: {
 						method: 'POST',
 						url: '/v1/render/intent',
+					},
+					output: {
+						postReceive: [surfaceApiError],
 					},
 				},
 			},

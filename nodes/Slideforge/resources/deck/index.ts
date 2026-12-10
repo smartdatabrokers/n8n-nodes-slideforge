@@ -3,6 +3,7 @@ import { deckCreateDescription } from './create';
 import { deckOutlineDescription } from './outline';
 import { deckCreateFromPdfDescription } from './createFromPdf';
 import { sendPdfAsUpload, waitForJob } from '../../files';
+import { surfaceApiError } from '../../errors';
 
 const showOnlyForDecks = {
 	resource: ['deck'],
@@ -28,6 +29,9 @@ export const deckDescription: INodeProperties[] = [
 						method: 'POST',
 						url: '/v1/render/intent/deck',
 					},
+					output: {
+						postReceive: [surfaceApiError],
+					},
 				},
 			},
 			{
@@ -45,7 +49,7 @@ export const deckDescription: INodeProperties[] = [
 						preSend: [sendPdfAsUpload],
 					},
 					output: {
-						postReceive: [waitForJob],
+						postReceive: [surfaceApiError, waitForJob],
 					},
 				},
 			},
@@ -58,6 +62,9 @@ export const deckDescription: INodeProperties[] = [
 					request: {
 						method: 'POST',
 						url: '/v1/deck/outline',
+					},
+					output: {
+						postReceive: [surfaceApiError],
 					},
 				},
 			},

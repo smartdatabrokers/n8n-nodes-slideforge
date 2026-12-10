@@ -1,5 +1,6 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { catalogFieldsDescription } from './fields';
+import { surfaceApiError } from '../../errors';
 
 const showOnlyForCatalog = {
 	resource: ['catalog'],
@@ -25,6 +26,9 @@ export const catalogDescription: INodeProperties[] = [
 						method: 'GET',
 						url: '=/v1/catalog/forms/{{$parameter.form}}',
 					},
+					output: {
+						postReceive: [surfaceApiError],
+					},
 				},
 			},
 			{
@@ -39,6 +43,7 @@ export const catalogDescription: INodeProperties[] = [
 					},
 					output: {
 						postReceive: [
+							surfaceApiError,
 							{
 								type: 'rootProperty',
 								properties: {

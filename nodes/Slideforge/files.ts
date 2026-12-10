@@ -6,6 +6,7 @@ import {
 	type IN8nHttpFullResponse,
 	type INodeExecutionData,
 } from 'n8n-workflow';
+import { apiError } from './errors';
 
 const BASE_URL = 'https://api.slideforge.dev';
 const STILL_RUNNING = new Set(['queued', 'pending', 'generating', 'executing', 'rendering']);
@@ -87,13 +88,19 @@ export async function waitForJob(
 
 	let job: IDataObject = queued;
 	for (let poll = 0; poll < LONG_POLLS; poll++) {
-		job = (await this.helpers.httpRequestWithAuthentication.call(this, 'slideforgeApi', {
+		const polled = (await this.helpers.httpRequestWithAuthentication.call(this, 'slideforgeApi', {
 			method: 'GET',
 			url: `${BASE_URL}/v1/jobs/${jobId}`,
 			qs: { wait: 60 },
 			headers: { 'X-SlideForge-Client': 'n8n-nodes-slideforge' },
 			json: true,
-		})) as IDataObject;
+			ignoreHttpStatusErrors: true,
+			returnFullResponse: true,
+		})) as IN8nHttpFullResponse;
+		if (polled.statusCode >= 400) {
+			throw apiError(this.getNode(), polled.statusCode, polled.body);
+		}
+		job = polled.body as IDataObject;
 		if (!STILL_RUNNING.has(job.status as string)) {
 			break;
 		}

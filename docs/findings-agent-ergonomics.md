@@ -1,7 +1,12 @@
 # Why the AI-Agent path is hard to wire, and what to fix
 
-**Status:** findings recorded 2026-08-19, fix **deferred** until n8n's manual review of 0.1.3 lands.
-Publishing a new version mid-review may reset or confuse it.
+**Status:** findings recorded 2026-08-19. **The error-text defect is fixed 2026-12-10** (branch
+`image-and-pdf`): every request sets `ignoreHttpStatusErrors`, and every operation's postReceive
+starts with `surfaceApiError` (`nodes/Slideforge/errors.ts`), which raises our `detail` + `remedy`
+as the message. Verified in n8n 2.34.6: a PNG sent to Create From PDF now reads "SlideForge 422:
+This PDF doesn't contain any extractable text…", and Job → Get on a missing id "SlideForge 404:
+Job not found", where both read "Your request is invalid or could not be processed by the
+service" before.
 
 Everything below was measured against n8n 2.34.6 with `n8n-nodes-slideforge@0.1.3` installed from npm
 and pointed at production.

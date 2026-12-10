@@ -1,6 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { jobFieldsDescription } from './fields';
 import { attachAsBinary } from '../../binary';
+import { surfaceApiError } from '../../errors';
 
 const showOnlyForJobs = {
 	resource: ['job'],
@@ -33,7 +34,7 @@ export const jobDescription: INodeProperties[] = [
 						},
 					},
 					output: {
-						postReceive: [attachAsBinary('pptx')],
+						postReceive: [surfaceApiError, attachAsBinary('pptx')],
 					},
 				},
 			},
@@ -53,7 +54,7 @@ export const jobDescription: INodeProperties[] = [
 						},
 					},
 					output: {
-						postReceive: [attachAsBinary('png')],
+						postReceive: [surfaceApiError, attachAsBinary('png')],
 					},
 				},
 			},
@@ -66,6 +67,9 @@ export const jobDescription: INodeProperties[] = [
 					request: {
 						method: 'GET',
 						url: '=/v1/jobs/{{$parameter.jobId}}',
+					},
+					output: {
+						postReceive: [surfaceApiError],
 					},
 				},
 			},
@@ -81,6 +85,7 @@ export const jobDescription: INodeProperties[] = [
 					},
 					output: {
 						postReceive: [
+							surfaceApiError,
 							{
 								type: 'rootProperty',
 								properties: {
