@@ -1,6 +1,8 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { slideCreateDescription } from './create';
 import { slideCreateFromIntentDescription } from './createFromIntent';
+import { slideCreateFromImageDescription } from './createFromImage';
+import { sendImageAsBase64 } from '../../files';
 
 const showOnlyForSlides = {
 	resource: ['slide'],
@@ -29,6 +31,22 @@ export const slideDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Create From Image',
+				value: 'createFromImage',
+				action: 'Create a slide from an image',
+				description:
+					'Turn a picture of a slide into the same slide as an editable PowerPoint file',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/v1/render/from-image',
+					},
+					send: {
+						preSend: [sendImageAsBase64],
+					},
+				},
+			},
+			{
 				name: 'Create From Layout',
 				value: 'createFromIntent',
 				action: 'Create a slide from a layout',
@@ -45,4 +63,5 @@ export const slideDescription: INodeProperties[] = [
 	},
 	...slideCreateDescription,
 	...slideCreateFromIntentDescription,
+	...slideCreateFromImageDescription,
 ];

@@ -26,10 +26,12 @@ worked sheet-to-deck workflow with screenshots.
 
 - **Create From Brief** — describe the slide in plain text; SlideForge picks the layout and binds your words.
 - **Create From Layout** — bind your own content to a named layout for a deterministic, repeatable render. **Rows** takes a plain array of `{label, value, delta, sub, detail}` — an expression such as `{{ $json.metrics }}` straight from a sheet, a webhook or an Aggregate node — and SlideForge places it where the layout keeps its repeating content (blocks, or the layout's metrics / stages / cards / … slot). Blocks and Data remain for the full schema.
+- **Create From Image** — a picture of one slide (PNG, JPEG or WebP, up to 10 MB, from any binary field) comes back as the same slide in an editable .pptx: its text as text boxes, its tables and lists as such. $0.10 per picture; a file that is not a picture costs nothing.
 
 ### Deck
 
 - **Create** — render up to 30 slides in parallel and merge them into one file.
+- **Create From PDF** — a PDF exported from PowerPoint, Keynote, Google Slides or Canva (up to 50 MB, from any binary field) comes back as an editable deck. Waits until the deck is ready (up to 10 minutes) unless *Wait for Completion* is off; then follow with **Job → Download PowerPoint**.
 - **Outline** — preview the planned slides and the price before rendering. Free.
 
 ### Job
