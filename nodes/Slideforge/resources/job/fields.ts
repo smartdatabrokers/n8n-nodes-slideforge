@@ -22,6 +22,30 @@ export const jobFieldsDescription: INodeProperties[] = [
 		placeholder: '={{ $json.job_id }}',
 	},
 	{
+		displayName: 'Wait Up To (Seconds)',
+		name: 'waitSeconds',
+		type: 'number',
+		typeOptions: {
+			minValue: 0,
+			maxValue: 60,
+		},
+		default: 60,
+		displayOptions: {
+			show: {
+				resource: ['job'],
+				operation: ['get'],
+			},
+		},
+		description:
+			'If the job is still running, SlideForge holds the answer until it finishes or this many seconds pass. 0 answers at once.',
+		routing: {
+			send: {
+				type: 'query',
+				property: 'wait',
+			},
+		},
+	},
+	{
 		displayName: 'Return All',
 		name: 'returnAll',
 		type: 'boolean',

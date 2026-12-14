@@ -31,7 +31,7 @@ worked sheet-to-deck workflow with screenshots.
 ### Deck
 
 - **Create** — render up to 30 slides in parallel and merge them into one file.
-- **Create From PDF** — a PDF exported from PowerPoint, Keynote, Google Slides or Canva (up to 50 MB, from any binary field) comes back as an editable deck. Waits until the deck is ready (up to 10 minutes) unless *Wait for Completion* is off; then follow with **Job → Download PowerPoint**.
+- **Create From PDF** — a PDF exported from PowerPoint, Keynote, Google Slides or Canva (up to 50 MB, from any binary field) comes back as an editable deck. The conversion runs in the background and the node returns the queued job at once: follow it with **Job → Get** (which waits up to 60 seconds for the job to finish), then **Job → Download PowerPoint**.
 - **Outline** — preview the planned slides and the price before rendering. Free.
 
 ### Job

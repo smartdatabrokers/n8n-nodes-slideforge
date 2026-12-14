@@ -2,7 +2,7 @@ import type { INodeProperties } from 'n8n-workflow';
 import { deckCreateDescription } from './create';
 import { deckOutlineDescription } from './outline';
 import { deckCreateFromPdfDescription } from './createFromPdf';
-import { sendPdfAsUpload, waitForJob } from '../../files';
+import { sendPdfAsUpload } from '../../files';
 import { surfaceApiError } from '../../errors';
 
 const showOnlyForDecks = {
@@ -49,7 +49,7 @@ export const deckDescription: INodeProperties[] = [
 						preSend: [sendPdfAsUpload],
 					},
 					output: {
-						postReceive: [surfaceApiError, waitForJob],
+						postReceive: [surfaceApiError],
 					},
 				},
 			},

@@ -18,15 +18,14 @@ export const deckCreateFromPdfDescription: INodeProperties[] = [
 		hint: 'The name of the input binary field holding a PDF exported from PowerPoint, Keynote, Google Slides or Canva (max 50 MB)',
 	},
 	{
-		displayName: 'Wait for Completion',
-		name: 'waitForCompletion',
-		type: 'boolean',
-		default: true,
+		displayName:
+			'The deck is converted in the background. Follow this node with Job → Get, which waits for it, then Job → Download PowerPoint.',
+		name: 'backgroundNotice',
+		type: 'notice',
+		default: '',
 		displayOptions: {
 			show: showOnlyForDeckCreateFromPdf,
 		},
-		description:
-			'Whether to wait until the deck is ready (up to 10 minutes). Off returns the queued job at once; check it later with Job → Get.',
 	},
 	{
 		displayName: 'Options',
