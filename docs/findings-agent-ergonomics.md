@@ -6,7 +6,8 @@ starts with `surfaceApiError` (`nodes/Slideforge/errors.ts`), which raises our `
 as the message. Verified in n8n 2.34.6: a PNG sent to Create From PDF now reads "SlideForge 422:
 This PDF doesn't contain any extractable text…", and Job → Get on a missing id "SlideForge 404:
 Job not found", where both read "Your request is invalid or could not be processed by the
-service" before.
+service" before. (2026-12-14: the API now copies a picture sent to Create From PDF as a one-slide
+deck, so the failure check sends a text file instead: "SlideForge 400: Could not open PDF…".)
 
 Everything below was measured against n8n 2.34.6 with `n8n-nodes-slideforge@0.1.3` installed from npm
 and pointed at production.
