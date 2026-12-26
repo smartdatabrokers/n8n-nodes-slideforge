@@ -50,7 +50,7 @@ worked sheet-to-deck workflow with screenshots.
 
 You need a SlideForge API key.
 
-1. Sign up at [slideforge.dev](https://slideforge.dev). New accounts get **60 free slides** — no card.
+1. Sign up at [slideforge.dev](https://slideforge.dev). New accounts start with **free slides**, no card needed.
 2. Go to [**Console → API Keys**](https://slideforge.dev/console/keys) and create a key. It starts
    with `sf_live_`.
 3. In n8n, add a **SlideForge API** credential and paste the key.
